@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dutch Lion Hub | 2026 F1 Season</title>
+    <style>
+        :root {
+            --rb-navy: #0600EF;
+            --rb-dark: #000022;
+            --rb-red: #FF0000;
+            --rb-yellow: #FCD700;
+            --text-light: #F0F0F0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--rb-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--rb-dark), var(--rb-navy));
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--rb-red);
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1532906607239-e1bc75b15573?auto=format&fit=crop&q=80&w=1200') center/cover;
+            background-blend-mode: overlay;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Lights Out Game */
+        #game-container {
+            background: #111;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid var(--rb-navy);
+            margin-top: 2rem;
+        }
+
+        .light-strip {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+
+        .light.red { background-color: var(--rb-red); box-shadow: 0 0 20px var(--rb-red); }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: var(--rb-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .result { font-size: 1.5rem; margin-top: 1rem; color: var(--rb-yellow); }
+
+        .news-ticker {
+            background: var(--rb-navy);
+            padding: 10px;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>THE DUTCH LION HUB</h1>
+    <p>Chasing the 2026 World Championship</p>
+</header>
+
+<div class="news-ticker">
+    PADDOCK PULSE: Max Verstappen confirms RB22 focus • Isack Hadjar joins the lineup • 2026 Engine specs finalized...
+</div>
+
+<section class="hero">
+    <h2>The New Era Begins</h2>
+    <p>Stay updated with Max and the Red Bull Racing transition into 2026.</p>
+</section>
+
+<div class="container">
+    <h3>Lights Out Challenge</h3>
+    <p>Test your reaction speed against the F1 start sequence!</p>
+    
+    <div id="game-container">
+        <div class="light-strip">
+            <div class="light" id="l1"></div>
+            <div class="light" id="l2"></div>
+            <div class="light" id="l3"></div>
+            <div class="light" id="l4"></div>
+            <div class="light" id="l5"></div>
+        </div>
+        <button id="start-btn">START SEQUENCE</button>
+        <div class="result" id="timer-display">Wait for lights out...</div>
+    </div>
+
+    <section style="margin-top: 3rem;">
+        <h3>2026 Roster</h3>
+        <ul>
+            <li><strong>Max Verstappen:</strong> The Triple World Champion leading the Ford-Red Bull era.</li>
+            <li><strong>Isack Hadjar:</strong> The rising star ready for the big stage.</li>
+        </ul>
+    </section>
+</div>
+
+<script>
+    const lights = [document.getElementById('l1'), document.getElementById('l2'), document.getElementById('l3'), document.getElementById('l4'), document.getElementById('l5')];
+    const btn = document.getElementById('start-btn');
+    const display = document.getElementById('timer-display');
+    let startTime, timeoutId;
+    let waitingForClick = false;
+
+    btn.addEventListener('click', () => {
+        if (!waitingForClick) {
+            resetLights();
+            startSequence();
+        } else {
+            recordReaction();
+        }
+    });
+
+    function resetLights() {
+        lights.forEach(l => l.classList.remove('red'));
+        display.innerText = "Wait for lights out...";
+        btn.innerText = "REACT!";
+    }
+
+    function startSequence() {
+        let i = 0;
+        const interval = setInterval(() => {
+            if (i < 5) {
+                lights[i].classList.add('red');
+                i++;
+            } else {
+                clearInterval(interval);
+                const randomDelay = Math.random() * 3000 + 1000;
+                timeoutId = setTimeout(go, randomDelay);
+            }
+        }, 800);
+    }
+
+    function go() {
+        lights.forEach(l => l.classList.remove('red'));
+        startTime = Date.now();
+        waitingForClick = true;
+    }
+
+    function recordReaction() {
+        if (Date.now() < startTime || !startTime) {
+            display.innerText = "JUMP START! Try again.";
+        } else {
+            const reactionTime = (Date.now() - startTime) / 1000;
+            display.innerText = `Reaction: ${reactionTime}s`;
+        }
+        waitingForClick = false;
+        btn.innerText = "START SEQUENCE";
+        clearTimeout(timeoutId);
+    }
+</script>
+
+</body>
+</html>
